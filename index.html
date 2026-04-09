@@ -1,0 +1,1367 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Veterinární ošetřovna v Lanech | MVDr. Veronika Bartoňková</title>
+  <meta name="description" content="Veterinární ošetřovna v Lanech – MVDr. Veronika Bartoňková. Péče o vaše mazlíčky po předchozí telefonické dohodě. Tel: +420 777 108 715" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;600;700;800&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <style>
+    /* ===== VARIABLES ===== */
+    :root {
+      --blue:       #1E5FA0;
+      --blue-dark:  #154380;
+      --blue-light: #EBF3FB;
+      --teal:       #2BAE85;
+      --teal-dark:  #1F8A67;
+      --teal-light: #E6F7F2;
+      --text:       #1C2B3A;
+      --text-muted: #556070;
+      --bg:         #F8FAFD;
+      --white:      #FFFFFF;
+      --border:     #DDE6F0;
+      --shadow:     0 4px 24px rgba(30,95,160,0.10);
+      --radius:     12px;
+      --font-head:  'Raleway', sans-serif;
+      --font-body:  'Open Sans', sans-serif;
+      --nav-h:      72px;
+    }
+
+    /* ===== RESET ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; overflow-x: hidden; }
+    body {
+      font-family: var(--font-body);
+      font-size: 16px;
+      color: var(--text);
+      background: var(--white);
+      overflow-x: hidden;
+      line-height: 1.7;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+
+    /* ===== UTILITY ===== */
+    .container {
+      width: 100%;
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    .section { padding: 96px 0; }
+    .section--alt { background: var(--bg); }
+    .section--blue { background: var(--blue); color: var(--white); }
+    .section--teal { background: var(--teal-light); }
+
+    .section-label {
+      display: inline-block;
+      font-family: var(--font-head);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-family: var(--font-head);
+      font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+      font-weight: 800;
+      line-height: 1.2;
+      color: var(--text);
+      margin-bottom: 16px;
+    }
+    .section-title--white { color: var(--white); }
+    .section-desc {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      max-width: 560px;
+      line-height: 1.75;
+    }
+    .section-header { margin-bottom: 56px; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 28px;
+      border-radius: 8px;
+      font-family: var(--font-head);
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: all 0.25s ease;
+      min-height: 48px;
+      white-space: nowrap;
+    }
+    .btn-primary {
+      background: var(--teal);
+      color: var(--white);
+      border-color: var(--teal);
+    }
+    .btn-primary:hover {
+      background: var(--teal-dark);
+      border-color: var(--teal-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(43,174,133,0.30);
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      border-color: rgba(255,255,255,0.6);
+    }
+    .btn-outline:hover {
+      background: rgba(255,255,255,0.12);
+      border-color: var(--white);
+      transform: translateY(-2px);
+    }
+    .btn-blue {
+      background: var(--blue);
+      color: var(--white);
+      border-color: var(--blue);
+    }
+    .btn-blue:hover {
+      background: var(--blue-dark);
+      border-color: var(--blue-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(30,95,160,0.30);
+    }
+
+    /* ===== SCROLL REVEAL ===== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+
+    /* ===== NAV ===== */
+    .nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      height: var(--nav-h);
+      display: flex;
+      align-items: center;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+    .nav.scrolled {
+      border-color: var(--border);
+      box-shadow: 0 2px 16px rgba(30,95,160,0.08);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+    }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+    .nav-logo-icon {
+      width: 40px;
+      height: 40px;
+      background: var(--blue);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .nav-logo-icon svg {
+      width: 22px;
+      height: 22px;
+    }
+    .nav-logo-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+    .nav-logo-name {
+      font-family: var(--font-head);
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--blue);
+      letter-spacing: -0.01em;
+    }
+    .nav-logo-sub {
+      font-family: var(--font-body);
+      font-size: 0.7rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      letter-spacing: 0.05em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-family: var(--font-head);
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 6px;
+      transition: color 0.2s, background 0.2s;
+    }
+    .nav-links a:hover {
+      color: var(--blue);
+      background: var(--blue-light);
+    }
+    .nav-cta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .nav-phone {
+      font-family: var(--font-head);
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--blue);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .nav-phone i { font-size: 0.8rem; color: var(--teal); }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 8px;
+      width: 44px;
+      height: 44px;
+      align-items: center;
+      justify-content: center;
+    }
+    .hamburger span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: var(--text);
+      border-radius: 2px;
+      transition: all 0.3s ease;
+    }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* ===== MOBILE MENU ===== */
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: var(--nav-h);
+      left: 0; right: 0;
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 8px 32px rgba(30,95,160,0.12);
+      z-index: 999;
+      padding: 24px;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      font-family: var(--font-head);
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text);
+      padding: 12px 16px;
+      border-radius: 8px;
+      transition: background 0.2s, color 0.2s;
+      min-height: 48px;
+      display: flex;
+      align-items: center;
+    }
+    .mobile-menu a:hover { background: var(--blue-light); color: var(--blue); }
+    .mobile-menu .mobile-phone {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-head);
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--teal);
+      padding: 16px;
+      background: var(--teal-light);
+      border-radius: 8px;
+      margin-top: 8px;
+      min-height: 56px;
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      min-height: 100vh;
+      position: relative;
+      display: flex;
+      align-items: center;
+      padding-top: var(--nav-h);
+      overflow: hidden;
+      background: linear-gradient(135deg, #0d3460 0%, #1E5FA0 50%, #1a7a80 100%);
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 20% 50%, rgba(43,174,133,0.18) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 20%, rgba(255,255,255,0.06) 0%, transparent 50%);
+    }
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 720px;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.25);
+      border-radius: 100px;
+      padding: 8px 18px;
+      font-family: var(--font-head);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: rgba(255,255,255,0.9);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 28px;
+    }
+    .hero-badge i { color: var(--teal); font-size: 0.75rem; }
+
+    .hero-title {
+      font-family: var(--font-head);
+      font-size: clamp(2.4rem, 6vw, 4rem);
+      font-weight: 800;
+      color: var(--white);
+      line-height: 1.12;
+      margin-bottom: 20px;
+      letter-spacing: -0.02em;
+    }
+    .hero-title .accent { color: #6EDBB9; }
+
+    .hero-desc {
+      font-size: 1.1rem;
+      color: rgba(255,255,255,0.82);
+      max-width: 540px;
+      margin-bottom: 36px;
+      line-height: 1.75;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 56px;
+    }
+    .hero-info {
+      display: flex;
+      gap: 32px;
+      flex-wrap: wrap;
+    }
+    .hero-info-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: rgba(255,255,255,0.75);
+      font-size: 0.9rem;
+    }
+    .hero-info-item i { color: var(--teal); font-size: 1rem; }
+    .hero-info-item strong { color: var(--white); font-weight: 600; }
+
+    .hero-deco {
+      position: absolute;
+      right: -40px;
+      bottom: -20px;
+      width: min(480px, 45vw);
+      opacity: 0.08;
+      pointer-events: none;
+    }
+
+    /* ===== ABOUT ===== */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+    }
+    .about-visual {
+      position: relative;
+    }
+    .about-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 40px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+    .about-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--blue), var(--teal));
+    }
+    .about-icon-wrap {
+      width: 72px; height: 72px;
+      border-radius: 16px;
+      background: var(--blue-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 24px;
+    }
+    .about-icon-wrap i { font-size: 2rem; color: var(--blue); }
+    .about-card h3 {
+      font-family: var(--font-head);
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+    .about-card .subtitle {
+      font-size: 0.9rem;
+      color: var(--teal);
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+    .about-card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      line-height: 1.7;
+    }
+    .about-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--teal-light);
+      color: var(--teal-dark);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 100px;
+      margin-top: 16px;
+    }
+    .about-tag i { font-size: 0.75rem; }
+    .about-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 24px;
+    }
+    .about-stat {
+      background: var(--bg);
+      border-radius: 10px;
+      padding: 16px;
+      text-align: center;
+    }
+    .about-stat-num {
+      font-family: var(--font-head);
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--blue);
+      display: block;
+    }
+    .about-stat-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .about-text .section-desc { margin-bottom: 24px; }
+    .about-checks { list-style: none; display: flex; flex-direction: column; gap: 14px; margin-bottom: 32px; }
+    .about-checks li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 0.95rem;
+      color: var(--text);
+    }
+    .about-checks li i {
+      color: var(--teal);
+      font-size: 0.85rem;
+      margin-top: 4px;
+      flex-shrink: 0;
+    }
+
+    /* ===== SERVICES ===== */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 24px;
+    }
+    .service-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .service-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--blue), var(--teal));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s ease;
+    }
+    .service-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow);
+      border-color: var(--blue);
+    }
+    .service-card:hover::after { transform: scaleX(1); }
+    .service-icon {
+      width: 56px; height: 56px;
+      border-radius: 12px;
+      background: var(--blue-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      transition: background 0.25s;
+    }
+    .service-card:hover .service-icon { background: var(--blue); }
+    .service-icon i { font-size: 1.4rem; color: var(--blue); transition: color 0.25s; }
+    .service-card:hover .service-icon i { color: var(--white); }
+    .service-card h3 {
+      font-family: var(--font-head);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+    .service-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    /* ===== HOW IT WORKS ===== */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 32px;
+      position: relative;
+    }
+    .step {
+      text-align: center;
+      position: relative;
+    }
+    .step-num {
+      width: 64px; height: 64px;
+      border-radius: 50%;
+      background: var(--white);
+      border: 2px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-head);
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--blue);
+      margin: 0 auto 20px;
+      position: relative;
+      z-index: 1;
+      transition: background 0.3s, border-color 0.3s, color 0.3s, transform 0.3s;
+    }
+    .step:hover .step-num {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: var(--white);
+      transform: scale(1.08);
+    }
+    .step h3 {
+      font-family: var(--font-head);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+    .step p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* ===== ANIMALS ===== */
+    .animals-row {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-top: 40px;
+    }
+    .animal-chip {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      padding: 10px 20px;
+      font-family: var(--font-head);
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text);
+      transition: all 0.25s;
+    }
+    .animal-chip:hover {
+      border-color: var(--blue);
+      color: var(--blue);
+      background: var(--blue-light);
+      transform: translateY(-2px);
+    }
+    .animal-chip span { font-size: 1.3rem; }
+
+    /* ===== CONTACT ===== */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 48px;
+      align-items: start;
+    }
+    .contact-info { display: flex; flex-direction: column; gap: 20px; }
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+    }
+    .contact-item-icon {
+      width: 44px; height: 44px;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .contact-item-icon i { color: var(--white); font-size: 1rem; }
+    .contact-item-body { flex: 1; }
+    .contact-item-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.55);
+      margin-bottom: 4px;
+    }
+    .contact-item-value {
+      font-family: var(--font-head);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--white);
+    }
+    .contact-item-value a {
+      color: var(--white);
+      transition: color 0.2s;
+    }
+    .contact-item-value a:hover { color: #6EDBB9; }
+    .contact-item-note {
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.55);
+      margin-top: 2px;
+    }
+
+    .contact-form-wrap {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 40px;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.15);
+    }
+    .contact-form-wrap h3 {
+      font-family: var(--font-head);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 24px;
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+    .form-group label {
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      font-family: var(--font-body);
+      font-size: 1rem;
+      color: var(--text);
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 16px;
+      min-height: 48px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      outline: none;
+      width: 100%;
+    }
+    .form-group textarea { min-height: 100px; resize: vertical; }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(30,95,160,0.12);
+      background: var(--white);
+    }
+    .form-submit { width: 100%; justify-content: center; margin-top: 8px; }
+    .form-note {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-align: center;
+      margin-top: 12px;
+    }
+
+    /* ===== FOOTER ===== */
+    .footer {
+      background: #0d1f30;
+      color: rgba(255,255,255,0.65);
+      padding: 32px 0;
+    }
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .footer-logo {
+      font-family: var(--font-head);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--white);
+    }
+    .footer-copy { font-size: 0.82rem; }
+    .footer-links {
+      display: flex;
+      gap: 20px;
+      list-style: none;
+    }
+    .footer-links a {
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.55);
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--white); }
+
+    /* ===== BACK TO TOP ===== */
+    .back-top {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--blue);
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 16px rgba(30,95,160,0.35);
+      cursor: pointer;
+      border: none;
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.3s, transform 0.3s;
+      z-index: 900;
+    }
+    .back-top.visible { opacity: 1; transform: none; }
+    .back-top:hover { background: var(--blue-dark); }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 900px) {
+      .about-grid { grid-template-columns: 1fr; gap: 40px; }
+      .about-visual { order: -1; }
+      .contact-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      :root { --nav-h: 64px; }
+      .section { padding: 64px 0; }
+
+      .nav-links,
+      .nav-phone { display: none; }
+      .hamburger { display: flex; }
+
+      .hero-title { font-size: clamp(2rem, 8vw, 3rem); }
+      .hero-actions { flex-direction: column; align-items: flex-start; }
+      .hero-info { gap: 16px; }
+      .hero-info-item { font-size: 0.85rem; }
+
+      .form-row { grid-template-columns: 1fr; }
+      .contact-form-wrap { padding: 28px 20px; }
+
+      .footer-inner { flex-direction: column; align-items: flex-start; }
+    }
+
+    @media (max-width: 640px) {
+      .container { padding: 0 16px; }
+      .section { padding: 52px 0; }
+      .section-header { margin-bottom: 36px; }
+
+      .hero { min-height: 100svh; }
+      .hero-deco { display: none; }
+      .hero-content { max-width: 100%; }
+      .hero-actions { width: 100%; }
+      .hero-actions .btn { width: 100%; justify-content: center; }
+      .hero-info { flex-direction: column; gap: 12px; }
+
+      .services-grid { grid-template-columns: 1fr; gap: 16px; }
+      .service-card { padding: 24px; }
+
+      .steps-grid { grid-template-columns: 1fr 1fr; gap: 24px; }
+
+      .about-stats { grid-template-columns: 1fr 1fr; }
+      .about-card { padding: 28px 24px; }
+
+      .animals-row { gap: 10px; }
+
+      .contact-form-wrap { padding: 24px 16px; }
+      .back-top { bottom: 16px; right: 16px; }
+    }
+
+    @media (max-width: 428px) {
+      .section { padding: 44px 0; }
+      .hero-title { font-size: clamp(1.9rem, 9vw, 2.4rem); }
+      .hero-badge { font-size: 0.72rem; padding: 6px 14px; }
+      .hero-desc { font-size: 1rem; }
+      .steps-grid { grid-template-columns: 1fr 1fr; gap: 16px; }
+      .section-title { font-size: clamp(1.6rem, 6vw, 2rem); }
+    }
+
+    @media (max-width: 375px) {
+      .container { padding: 0 14px; }
+      .section { padding: 40px 0; }
+      .section-title { font-size: 1.6rem; }
+      .hero-title { font-size: 1.85rem; }
+      .steps-grid { grid-template-columns: 1fr; }
+      .about-stats { grid-template-columns: 1fr 1fr; }
+      .nav-logo-sub { display: none; }
+    }
+
+    @media (max-width: 320px) {
+      .container { padding: 0 12px; }
+      .hero-title { font-size: 1.7rem; }
+      .section-title { font-size: 1.5rem; }
+      .btn { padding: 12px 20px; font-size: 0.88rem; }
+      .about-stats { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== NAV ===== -->
+  <nav class="nav" id="nav">
+    <div class="container">
+      <div class="nav-inner">
+        <a href="#hero" class="nav-logo">
+          <div class="nav-logo-icon">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Medical Cross -->
+              <rect x="9" y="2" width="6" height="20" rx="1.5" fill="white"/>
+              <rect x="2" y="9" width="20" height="6" rx="1.5" fill="white"/>
+              <!-- Small paw dot -->
+              <circle cx="12" cy="12" r="1.8" fill="#2BAE85"/>
+            </svg>
+          </div>
+          <div class="nav-logo-text">
+            <span class="nav-logo-name">Veterina v Lanech</span>
+            <span class="nav-logo-sub">MVDr. Veronika Bartoňková</span>
+          </div>
+        </a>
+
+        <ul class="nav-links">
+          <li><a href="#o-nas">O nás</a></li>
+          <li><a href="#sluzby">Služby</a></li>
+          <li><a href="#jak-to-funguje">Jak to funguje</a></li>
+          <li><a href="#kontakt">Kontakt</a></li>
+        </ul>
+
+        <div class="nav-cta">
+          <a href="tel:+420777108715" class="nav-phone">
+            <i class="fas fa-phone"></i>
+            +420 777 108 715
+          </a>
+        </div>
+
+        <button class="hamburger" id="hamburger" aria-label="Otevřít menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#o-nas" class="mobile-link">O nás</a>
+    <a href="#sluzby" class="mobile-link">Služby</a>
+    <a href="#jak-to-funguje" class="mobile-link">Jak to funguje</a>
+    <a href="#kontakt" class="mobile-link">Kontakt</a>
+    <a href="tel:+420777108715" class="mobile-phone">
+      <i class="fas fa-phone"></i>
+      +420 777 108 715
+    </a>
+  </div>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero" id="hero">
+    <div class="hero-grid"></div>
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-badge reveal">
+          <i class="fas fa-paw"></i>
+          Veterinární ošetřovna v Lanech
+        </div>
+        <h1 class="hero-title reveal reveal-delay-1">
+          Péče o vaše<br />
+          <span class="accent">mazlíčky</span><br />
+          s láskou a odborností
+        </h1>
+        <p class="hero-desc reveal reveal-delay-2">
+          MVDr. Veronika Bartoňková poskytuje komplexní veterinární péči pro vaše zvířecí kamarády. Objednání po předchozí telefonické dohodě.
+        </p>
+        <div class="hero-actions reveal reveal-delay-3">
+          <a href="tel:+420777108715" class="btn btn-primary">
+            <i class="fas fa-phone"></i>
+            Zavolat a objednat
+          </a>
+          <a href="#sluzby" class="btn btn-outline">
+            <i class="fas fa-list"></i>
+            Naše služby
+          </a>
+        </div>
+        <div class="hero-info reveal reveal-delay-4">
+          <div class="hero-info-item">
+            <i class="fas fa-calendar-check"></i>
+            <span><strong>Dle dohody</strong> — ordinační hodiny</span>
+          </div>
+          <div class="hero-info-item">
+            <i class="fas fa-envelope"></i>
+            <span><strong>veterinavlanech@gmail.com</strong></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Decorative SVG -->
+    <svg class="hero-deco" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <circle cx="200" cy="200" r="190" stroke="white" stroke-width="1"/>
+      <circle cx="200" cy="200" r="140" stroke="white" stroke-width="1"/>
+      <circle cx="200" cy="200" r="90" stroke="white" stroke-width="1"/>
+      <path d="M200 60 C260 90 310 150 310 200 C310 270 260 330 200 340 C140 330 90 270 90 200 C90 150 140 90 200 60Z" stroke="white" stroke-width="0.5" fill="white" opacity="0.04"/>
+    </svg>
+  </section>
+
+  <!-- ===== O NÁS ===== -->
+  <section class="section" id="o-nas">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-visual reveal">
+          <div class="about-card">
+            <div class="about-icon-wrap">
+              <i class="fas fa-user-doctor"></i>
+            </div>
+            <h3>MVDr. Veronika Bartoňková</h3>
+            <div class="subtitle">Veterinární lékařka</div>
+            <p>Absolventka veterinární medicíny s vášní pro péči o zvířata. Poskytuje individuální přístup ke každému pacientovi a jeho majiteli — s empatií, odborností a srdcem na správném místě.</p>
+            <div class="about-tag">
+              <i class="fas fa-award"></i>
+              IČ: 02980525
+            </div>
+            <div class="about-stats">
+              <div class="about-stat">
+                <span class="about-stat-num">🐕</span>
+                <span class="about-stat-label">Psi</span>
+              </div>
+              <div class="about-stat">
+                <span class="about-stat-num">🐈</span>
+                <span class="about-stat-label">Kočky</span>
+              </div>
+              <div class="about-stat">
+                <span class="about-stat-num">🐇</span>
+                <span class="about-stat-label">Králíci</span>
+              </div>
+              <div class="about-stat">
+                <span class="about-stat-num">🐾</span>
+                <span class="about-stat-label">Malá zvířata</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="about-text reveal reveal-delay-2">
+          <span class="section-label">O ošetřovně</span>
+          <h2 class="section-title">Váš partner<br />pro zdraví zvířat</h2>
+          <p class="section-desc">
+            Veterinární ošetřovna v Lanech nabízí kvalitní a dostupnou veterinární péči v přátelském prostředí. Každé zvíře je pro nás jedinečné a zaslouží si individuální přístup.
+          </p>
+          <ul class="about-checks">
+            <li><i class="fas fa-circle-check"></i> Komplexní preventivní i kurativní péče</li>
+            <li><i class="fas fa-circle-check"></i> Individuální přístup ke každému pacientovi</li>
+            <li><i class="fas fa-circle-check"></i> Objednání na termín dle vaší potřeby</li>
+            <li><i class="fas fa-circle-check"></i> Odborné poradenství pro majitele zvířat</li>
+            <li><i class="fas fa-circle-check"></i> Moderní diagnostické metody a vybavení</li>
+            <li><i class="fas fa-circle-check"></i> Přátelská a klidná atmosféra pro zvířata</li>
+          </ul>
+          <a href="tel:+420777108715" class="btn btn-blue">
+            <i class="fas fa-phone"></i>
+            Kontaktovat ošetřovnu
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SLUŽBY ===== -->
+  <section class="section section--alt" id="sluzby">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">Co nabízíme</span>
+        <h2 class="section-title">Naše služby</h2>
+        <p class="section-desc">
+          Poskytujeme široké spektrum veterinárních služeb pro vaše mazlíčky — od preventivní péče až po diagnostiku a léčbu.
+        </p>
+      </div>
+
+      <div class="services-grid">
+        <div class="service-card reveal">
+          <div class="service-icon"><i class="fas fa-syringe"></i></div>
+          <h3>Vakcinace & Odčervení</h3>
+          <p>Pravidelné očkování a antiparazitární ochrana jsou základem zdravého života vašeho mazlíčka. Sestavíme individuální vakcinační plán.</p>
+        </div>
+        <div class="service-card reveal reveal-delay-1">
+          <div class="service-icon"><i class="fas fa-stethoscope"></i></div>
+          <h3>Klinické vyšetření</h3>
+          <p>Komplexní fyzikální vyšetření pro zjištění zdravotního stavu zvířete. Prevence a včasná diagnostika jsou klíčem k dlouhému zdravému životu.</p>
+        </div>
+        <div class="service-card reveal reveal-delay-2">
+          <div class="service-icon"><i class="fas fa-microscope"></i></div>
+          <h3>Laboratorní diagnostika</h3>
+          <p>Krevní rozbory, vyšetření moči a stolice pro přesnou diagnózu. Rychlé výsledky pro efektivní léčbu.</p>
+        </div>
+        <div class="service-card reveal reveal-delay-3">
+          <div class="service-icon"><i class="fas fa-scalpel"></i></div>
+          <h3>Chirurgické zákroky</h3>
+          <p>Kastrační a sterilizační operace, drobné chirurgické výkony prováděné v bezpečném prostředí s moderní anestezií.</p>
+        </div>
+        <div class="service-card reveal">
+          <div class="service-icon"><i class="fas fa-tooth"></i></div>
+          <h3>Dentální péče</h3>
+          <p>Ošetření chrupu, odstranění zubního kamene a prevence dentálních onemocnění pro zdravý úsměv vašeho mazlíčka.</p>
+        </div>
+        <div class="service-card reveal reveal-delay-1">
+          <div class="service-icon"><i class="fas fa-wave-square"></i></div>
+          <h3>Ultrazvuk & RTG</h3>
+          <p>Zobrazovací diagnostické metody pro přesné odhalení vnitřních onemocnění bez zbytečné zátěže pro zvíře.</p>
+        </div>
+        <div class="service-card reveal reveal-delay-2">
+          <div class="service-icon"><i class="fas fa-microchip"></i></div>
+          <h3>Čipování zvířat</h3>
+          <p>Trvalá identifikace vašeho mazlíčka pomocí mikročipu — bezpečně, rychle a bez bolesti. Registrace do centrální databáze.</p>
+        </div>
+        <div class="service-card reveal reveal-delay-3">
+          <div class="service-icon"><i class="fas fa-pills"></i></div>
+          <h3>Výživa & Poradenství</h3>
+          <p>Odborné poradenství v oblasti výživy, péče a prevence. Pomůžeme vám zvolit správnou dietu a životní styl pro vaše zvíře.</p>
+        </div>
+      </div>
+
+      <div style="margin-top: 48px;">
+        <span class="section-label">Pečujeme o</span>
+        <div class="animals-row">
+          <div class="animal-chip reveal"><span>🐕</span> Psi</div>
+          <div class="animal-chip reveal reveal-delay-1"><span>🐈</span> Kočky</div>
+          <div class="animal-chip reveal reveal-delay-2"><span>🐇</span> Králíci</div>
+          <div class="animal-chip reveal reveal-delay-3"><span>🐹</span> Morčata & hlodavci</div>
+          <div class="animal-chip reveal"><span>🦜</span> Ptáci</div>
+          <div class="animal-chip reveal reveal-delay-1"><span>🐾</span> Drobná zvířata</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== JAK TO FUNGUJE ===== -->
+  <section class="section" id="jak-to-funguje">
+    <div class="container">
+      <div class="section-header" style="text-align:center;">
+        <span class="section-label">Postup</span>
+        <h2 class="section-title" style="text-align:center; max-width:500px; margin:0 auto 16px;">Jak to u nás<br />funguje?</h2>
+        <p class="section-desc" style="margin:0 auto; text-align:center;">
+          Objednání na vyšetření je jednoduché. Vše probíhá po předchozí telefonické dohodě, abychom se vašemu mazlíčkovi mohli plně věnovat.
+        </p>
+      </div>
+
+      <div class="steps-grid">
+        <div class="step reveal">
+          <div class="step-num">1</div>
+          <h3>Zavolejte nám</h3>
+          <p>Kontaktujte nás telefonicky na čísle +420 777 108 715 nebo napište e-mail.</p>
+        </div>
+        <div class="step reveal reveal-delay-1">
+          <div class="step-num">2</div>
+          <h3>Domluvíme termín</h3>
+          <p>Společně se domluvíme na vhodném termínu návštěvy, který vám plně vyhovuje.</p>
+        </div>
+        <div class="step reveal reveal-delay-2">
+          <div class="step-num">3</div>
+          <h3>Přijďte na vyšetření</h3>
+          <p>Dostavte se s vaším mazlíčkem. Doporučujeme přinést průkaz očkování a zdravotní dokumentaci.</p>
+        </div>
+        <div class="step reveal reveal-delay-3">
+          <div class="step-num">4</div>
+          <h3>Péče & Léčba</h3>
+          <p>Provedeme vyšetření, stanovíme diagnózu a navrhneme optimální postup péče a léčby.</p>
+        </div>
+      </div>
+
+      <div style="text-align:center; margin-top:48px;" class="reveal">
+        <p style="color:var(--text-muted); margin-bottom:20px; font-size:0.95rem;">
+          <i class="fas fa-info-circle" style="color:var(--teal);"></i>
+          &nbsp;Ordinační hodiny jsou pouze po předchozí telefonické dohodě.
+        </p>
+        <a href="tel:+420777108715" class="btn btn-primary">
+          <i class="fas fa-phone"></i>
+          Zavolat a objednat se
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== KONTAKT ===== -->
+  <section class="section section--blue" id="kontakt">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label" style="color:rgba(255,255,255,0.6);">Kontakt</span>
+        <h2 class="section-title section-title--white">Jsme tu pro vás<br />a vaše mazlíčky</h2>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-info">
+          <div class="contact-item reveal">
+            <div class="contact-item-icon"><i class="fas fa-phone"></i></div>
+            <div class="contact-item-body">
+              <div class="contact-item-label">Telefon</div>
+              <div class="contact-item-value">
+                <a href="tel:+420777108715">+420 777 108 715</a>
+              </div>
+              <div class="contact-item-note">Volejte pro objednání termínu</div>
+            </div>
+          </div>
+
+          <div class="contact-item reveal reveal-delay-1">
+            <div class="contact-item-icon"><i class="fas fa-envelope"></i></div>
+            <div class="contact-item-body">
+              <div class="contact-item-label">E-mail</div>
+              <div class="contact-item-value">
+                <a href="mailto:veterinavlanech@gmail.com">veterinavlanech@gmail.com</a>
+              </div>
+              <div class="contact-item-note">Odpovídáme do 24 hodin</div>
+            </div>
+          </div>
+
+          <div class="contact-item reveal reveal-delay-2">
+            <div class="contact-item-icon"><i class="fas fa-clock"></i></div>
+            <div class="contact-item-body">
+              <div class="contact-item-label">Ordinační hodiny</div>
+              <div class="contact-item-value">Po telefonické dohodě</div>
+              <div class="contact-item-note">Flexibilní termíny dle vašich potřeb</div>
+            </div>
+          </div>
+
+          <div class="contact-item reveal reveal-delay-3">
+            <div class="contact-item-icon"><i class="fas fa-location-dot"></i></div>
+            <div class="contact-item-body">
+              <div class="contact-item-label">Místo</div>
+              <div class="contact-item-value">Lány</div>
+              <div class="contact-item-note">Přesná adresa po domluvě termínu</div>
+            </div>
+          </div>
+
+          <div class="contact-item reveal">
+            <div class="contact-item-icon"><i class="fas fa-id-card"></i></div>
+            <div class="contact-item-body">
+              <div class="contact-item-label">IČ</div>
+              <div class="contact-item-value">02980525</div>
+              <div class="contact-item-note">MVDr. Veronika Bartoňková</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-form-wrap reveal reveal-delay-2">
+          <h3>Napište nám zprávu</h3>
+          <form action="#" method="POST" onsubmit="handleFormSubmit(event)">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="name">Vaše jméno *</label>
+                <input type="text" id="name" name="name" placeholder="Jan Novák" required autocomplete="name" />
+              </div>
+              <div class="form-group">
+                <label for="phone">Telefon *</label>
+                <input type="tel" id="phone" name="phone" placeholder="+420 xxx xxx xxx" required autocomplete="tel" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="email">E-mail</label>
+              <input type="email" id="email" name="email" placeholder="vas@email.cz" autocomplete="email" />
+            </div>
+            <div class="form-group">
+              <label for="animal">Druh zvířete</label>
+              <select id="animal" name="animal">
+                <option value="">Vyberte zvíře…</option>
+                <option>Pes</option>
+                <option>Kočka</option>
+                <option>Králík</option>
+                <option>Morče / hlodavec</option>
+                <option>Pták</option>
+                <option>Jiné</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="message">Zpráva *</label>
+              <textarea id="message" name="message" placeholder="Popište důvod návštěvy nebo dotaz…" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-blue form-submit">
+              <i class="fas fa-paper-plane"></i>
+              Odeslat zprávu
+            </button>
+            <p class="form-note">Pro rychlejší odpověď nás prosím kontaktujte telefonicky.</p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-logo">Veterinární ošetřovna v Lanech</div>
+        <p class="footer-copy">© 2025 MVDr. Veronika Bartoňková · IČ 02980525</p>
+        <ul class="footer-links">
+          <li><a href="mailto:veterinavlanech@gmail.com">veterinavlanech@gmail.com</a></li>
+          <li><a href="tel:+420777108715">+420 777 108 715</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to top -->
+  <button class="back-top" id="backTop" aria-label="Zpět nahoru" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+    <i class="fas fa-chevron-up"></i>
+  </button>
+
+  <script>
+    /* ===== NAV SCROLL ===== */
+    const nav = document.getElementById('nav');
+    const backTop = document.getElementById('backTop');
+
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY;
+      nav.classList.toggle('scrolled', y > 20);
+      backTop.classList.toggle('visible', y > 400);
+    }, { passive: true });
+
+    /* ===== HAMBURGER ===== */
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    hamburger.addEventListener('click', () => {
+      const isOpen = hamburger.classList.toggle('open');
+      mobileMenu.classList.toggle('open', isOpen);
+      document.body.style.overflow = isOpen ? 'hidden' : '';
+    });
+
+    // Close mobile menu on link click
+    document.querySelectorAll('.mobile-link, .mobile-phone').forEach(link => {
+      link.addEventListener('click', () => {
+        hamburger.classList.remove('open');
+        mobileMenu.classList.remove('open');
+        document.body.style.overflow = '';
+      });
+    });
+
+    /* ===== SCROLL REVEAL ===== */
+    const revealEls = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          revealObserver.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -32px 0px' });
+
+    revealEls.forEach(el => revealObserver.observe(el));
+
+    /* ===== FORM ===== */
+    function handleFormSubmit(e) {
+      e.preventDefault();
+      const btn = e.target.querySelector('.form-submit');
+      btn.innerHTML = '<i class="fas fa-check"></i> Odesláno! Brzy vás kontaktujeme.';
+      btn.style.background = 'var(--teal)';
+      btn.style.borderColor = 'var(--teal)';
+      btn.disabled = true;
+    }
+
+    /* ===== SMOOTH SCROLL for anchors ===== */
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', function(e) {
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          e.preventDefault();
+          const offset = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--nav-h')) || 72;
+          const top = target.getBoundingClientRect().top + window.scrollY - offset;
+          window.scrollTo({ top, behavior: 'smooth' });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
